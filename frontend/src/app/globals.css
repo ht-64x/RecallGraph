@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --sidebar: #f8f8f7;
+  --surface-subtle: #f4f4f2;
+  --foreground: #37352f;
+  --muted-foreground: #787774;
+  --subtle-foreground: #9b9a97;
+  --border: rgba(55, 53, 47, 0.09);
+  --border-strong: rgba(55, 53, 47, 0.16);
+  --hover: rgba(55, 53, 47, 0.045);
+  --active: rgba(55, 53, 47, 0.08);
+  --primary: #2563eb;
+  --primary-soft: rgba(37, 99, 235, 0.08);
+  --primary-border: rgba(37, 99, 235, 0.24);
+  --shadow-xs: 0 0 0 1px rgba(15, 15, 15, 0.04), 0 1px 2px rgba(15, 15, 15, 0.05);
+  --shadow-sm: 0 0 0 1px rgba(15, 15, 15, 0.05), 0 2px 4px rgba(15, 15, 15, 0.05),
+    0 6px 16px -6px rgba(15, 15, 15, 0.08);
+  --shadow-composer: 0 1px 3px rgba(15, 15, 15, 0.04), 0 8px 24px -8px rgba(15, 15, 15, 0.08);
+  --ease-quiet: cubic-bezier(0.2, 0, 0, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui,
+    -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Micro-dot grid for learning map wireframe canvas */
+.dt-dot-grid {
+  background-color: #fcfcfb;
+  background-image: radial-gradient(rgba(55, 53, 47, 0.11) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Quiet micro-interactions aligned with taste-skill & DeepTutor */
+.dt-card {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: transform 180ms var(--ease-quiet), box-shadow 180ms var(--ease-quiet),
+    border-color 180ms var(--ease-quiet);
+}
+
+.dt-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--border-strong);
+}
+
+.dt-btn {
+  transition: background-color 150ms var(--ease-quiet), transform 120ms var(--ease-quiet),
+    border-color 150ms var(--ease-quiet), color 150ms var(--ease-quiet);
+}
+
+.dt-btn:active {
+  transform: scale(0.985);
+}
+
+@keyframes enterFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dt-enter {
+  animation: enterFade 240ms var(--ease-quiet) both;
+}
+
+/* Quiet scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(55, 53, 47, 0.16);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(55, 53, 47, 0.28);
+}
