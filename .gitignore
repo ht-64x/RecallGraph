@@ -2,6 +2,8 @@
 .env
 .env.*
 !.env.example
+*.pem
+*.key
 
 # Python
 __pycache__/
@@ -13,6 +15,8 @@ venv/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
+.coverage
+htmlcov/
 
 # Node / Next.js
 node_modules/
@@ -28,6 +32,19 @@ next-env.d.ts
 *.log
 .DS_Store
 Thumbs.db
+*:Zone.Identifier
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local Data & Docker
+pgdata/
+data/*
+!data/.gitkeep
 
 # Local Agent Skills
 .agents/
