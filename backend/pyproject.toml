@@ -1,0 +1,19 @@
+[project]
+name = "recallgraph-backend"
+version = "0.1.0"
+description = "RecallGraph adaptive STEM learning agent backend"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "psycopg[binary,pool]>=3.2.0",
+    "pgvector>=0.3.6",
+    "pydantic-settings>=2.6.0",
+    "openai>=1.55.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+]

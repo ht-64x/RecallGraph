@@ -27,7 +27,7 @@
 
 ### 0.3 前端策略与 v1.0 范围边界
 
-- **前端处理策略**：现有 `frontend/` 白模**保留并冻结**作为视觉原型，`W01`–`W07` 严禁修改前端代码；但 **`W01` 写接口契约前必须先只读核对 `frontend/` 里的 Mock 数据字段**，确保前后端字段一致；`W08` 统一对接真实后端 API，未实现项置灰隐藏。
+- **前端处理策略（后端契约优先）**：现有 `frontend/` 白模仅用于事先确认产品功能与交互原型，**保留并冻结**，`W01`–`W07` 严禁修改前端代码，也**不迁就现有前端 Mock 数据字段**；所有 REST 与 SSE 接口契约以**后端领域模型与本文档 `0.4` 节为唯一真源（Single Source of Truth）**；`W08` 联调时由前端适配并重构对接真实后端 API，未实现项置灰隐藏。
 - **v1.0 核心闭环（`W01`–`W08`）**：
   1. 教材上传（异步入库）+ 公式保护切分 + 中文混合检索与 Rerank；
   2. 独立 MCP Server（教材检索 + 防 OOM Python 验算沙箱 + 记忆读写）；
@@ -62,7 +62,7 @@
 
 ## Phase 1：工程底座 + 生产级中文混合检索 RAG
 
-### `[ ]` W01：Windows 环境初始化、PG 异步底座与结构化 SSE 协议（细化执行手册）
+### `[x]` W01：Windows 环境初始化、PG 异步底座与结构化 SSE 协议（细化执行手册）
 
 - **Target Files**：`.gitignore`, `.gitattributes`, `docker-compose.yml`, `.env.example`, `backend/pyproject.toml`, `backend/app/config.py`, `backend/app/db/session.py`, `backend/app/schemas/sse.py`, `backend/app/main.py`
 - **执行原则（防止零基础陷入复制粘贴黑盒）**：**禁止一次性把整个 W01 丢给 AI 生成**。严格按下面 `W01-0` → `W01-A` → `W01-B` → `W01-C` → `W01-D` 五个原子步骤推进，每步验收通过后再进入下一步。
@@ -90,7 +90,7 @@
 
    - 在写任何后端代码前，先用 `curl`（原生 PowerShell 必须用 `curl.exe`）直接请求一次你的 OpenAI 兼容接口（`/v1/chat/completions`），确认能收到正常回复。若这一步不通，先解决网络/代理/Key 余额问题，不要往后走。
 
-5. **只读核对前端字段**：快速搜索 `frontend/` 中涉及流式对话或 mock 数据的文件，记下前端期望的请求字段与 SSE 事件字段名，再进入下一步。
+5. **锁定后端接口契约（不以现有前端 Mock 为准）**：以本文档 `0.4` 节定义的 REST 路径、`POST /api/chat/stream` 请求体与 SSE 事件协议作为唯一契约基准，直接进入 `W01-A`；无需迁就 `frontend/` 中的原型 Mock 字段，前端统一在 `W08` 适配后端。
 
 #### W01-A：独立拉起 PostgreSQL + pgvector 容器（零 Python 代码）
 
@@ -272,7 +272,7 @@
 - **AI 分工**：**前端联调代码 100% 由 AI 修改**；用户负责验收界面、配置后端 CORS 与 F12 排查联调问题。
 - **Atomic Tasks**：
   1. FastAPI 开启 CORS，允许本地前端与后续 Vercel 域名访问。
-  2. 将现有前端白模中的 Mock 数据全部替换为真实后端接口：
+  2. **以前端适配后端契约为原则**，重写前端 API 客户端与类型定义，将现有白模中的 Mock 数据全部替换为真实后端接口（必要时调整前端数据结构，严禁反向妥协后端设计）：
      - 资料库页对接上传/轮询/列表 API；
      - 伴学/做题/复习页消费 `/api/chat/stream` 结构化 SSE（渲染 KaTeX 公式、折叠展示 `tool_call` 与 `citation`）；
      - 学习地图页对接 `GET /api/memory/map` 与 `GET /api/memory/errors` 展示可视化错题记录；
